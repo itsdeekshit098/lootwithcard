@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { CheckCircle } from "lucide-react";
+import Navbar from "../components/ui/navbar"; // Adjust the import path as necessary
 
 const cards = [
   {
