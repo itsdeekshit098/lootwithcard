@@ -155,7 +155,7 @@ export default function CreditCardOffers() {
           placeholder="Search by card or bank name"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 px-4 py-2 text-black border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="flex-1 px-4 py-2 text-black border border-gray-300 rounded-md shadow-sm focus:outline-none focus:border-[#42b0d5] focus:ring-2 focus:ring-[#d1ecf5]"
         />
         <Button onClick={() => setSearch("")}>
           Clear
@@ -180,7 +180,7 @@ export default function CreditCardOffers() {
                   <CheckCircle size={16} /> {card.offer}
                 </p>
                 <p className="text-sm text-gray-400 mb-4">{card.validity}</p>
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                <Button className="w-full">
                   {card.action}
                 </Button>
               </CardContent>
