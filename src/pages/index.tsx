@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { CheckCircle } from "lucide-react";
-import Navbar from "../components/ui/navbar"; // Adjust the import path as necessary
 
 const cards = [
   {
@@ -137,7 +136,7 @@ export default function CreditCardOffers() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen min-w-screen bg-gray-50 p-6">
       <h1 className="text-3xl font-bold mb-4 text-center text-blue-700">
         Don’t Have the Credit Card to Claim the Offer?
       </h1>
@@ -150,7 +149,7 @@ export default function CreditCardOffers() {
 
 
       {/* 🔍 Search Input */}
-      <div className="max-w-md mx-auto mb-10 flex items-center gap-2">
+      <div className="max-w-md mx-auto mb-10 flex flex-wrap items-center gap-2">
         <input
           type="text"
           placeholder="Search by card or bank name"

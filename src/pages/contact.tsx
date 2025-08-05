@@ -3,9 +3,10 @@ import React, { useState } from "react";
 import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import Select from "react-select";
-import { useRouter } from "next/router";
+
 
 const cardOptions = [
+  {value: "Not Listed", label: "Not Listed"},
   { value: "Axis Bank Flipkart Credit Card", label: "Axis Bank Flipkart Credit Card" },
   { value: "HDFC Millennia Credit Card", label: "HDFC Millennia Credit Card" },
   { value: "HDFC MoneyBack Plus Credit Card", label: "HDFC MoneyBack Plus Credit Card" },
@@ -25,16 +26,23 @@ const cardOptions = [
 
 type CardOption = { value: string; label: string };
 
+
+
 export default function ContactPage() {
   const [selectedCard, setSelectedCard] = useState<CardOption | null>(null);
   const [date, setDate] = useState("");
   const [mobile, setMobile] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [newCardName, setNewCardName] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!selectedCard || !date || !mobile) {
+      if(selectedCard?.value === "Not Listed" && !newCardName) {
+        alert("Please enter the new card name");
+        return;
+      }
       alert("Please fill all fields");
       return;
     }
@@ -49,7 +57,9 @@ export default function ContactPage() {
         body: JSON.stringify({
           Card: selectedCard.label,
           Date: date,
+          "New Card Name": newCardName || "N/A",
           "Mobile Number": mobile,
+
         }),
       });
 
@@ -66,7 +76,7 @@ export default function ContactPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-white">
         <h2 className="text-2xl text-green-600 font-bold text-center">
           ✅ We will reach out to you in 10 minutes!
         </h2>
@@ -124,6 +134,19 @@ export default function ContactPage() {
                 }}
               />
             </div>
+            {selectedCard?.value === "Not Listed" && (
+              <div>
+                <label className="block mb-1 text-sm font-medium text-gray-600">New Card Name</label>
+                <input
+                  type="text"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-black focus:ring-2 focus:ring-[#d1ecf5] focus:border-[#42b0d5]"
+                  value={newCardName}
+                  onChange={(e) => setNewCardName(e.target.value)}
+                  placeholder="Enter card name"
+                  required
+                />
+              </div>
+            )}
 
             <div>
               <label className="block mb-1 text-sm font-medium text-gray-600">Preferred Date</label>
